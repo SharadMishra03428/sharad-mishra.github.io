@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sharad Mishra — Portfolio</title>
+<meta name="description" content="Sharad Mishra — Computer Science undergraduate at KIIT, interning at ISRO's Space Applications Centre, working across machine learning, cybersecurity and semantic segmentation." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Work+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #0b1120;
+    --bg-soft: #0e1626;
+    --panel: #121d33;
+    --panel-2: #182541;
+    --line: rgba(236,234,228,0.10);
+    --line-strong: rgba(236,234,228,0.20);
+    --text: #eae7df;
+    --muted: #93a0b8;
+    --muted-2: #67759690;
+    --gold: #d9a441;
+    --gold-soft: rgba(217,164,65,0.15);
+    --teal: #5fd8c6;
+    --teal-soft: rgba(95,216,198,0.14);
+    --radius: 14px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(1100px 600px at 85% -10%, rgba(217,164,65,0.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(95,216,198,0.06), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{ background: var(--gold-soft); color:var(--gold); }
+
+  h1,h2,h3,h4{
+    font-family:'Spectral', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px; height:1px;
+    background:var(--gold);
+    display:inline-block;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(11,17,32,0.72);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1080px; margin:0 auto; padding:0 32px;
+    height:64px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-brand{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.85rem;
+    letter-spacing:0.05em;
+    color:var(--text);
+  }
+  .nav-brand span{ color:var(--gold); }
+  nav.links{ display:flex; gap:28px; }
+  nav.links a{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+    transition:color .2s ease;
+    position:relative;
+  }
+  nav.links a:hover{ color:var(--gold); }
+  .nav-toggle{ display:none; background:none; border:none; color:var(--text); font-size:1.4rem; cursor:pointer; }
+
+  @media (max-width: 760px){
+    nav.links{
+      position:fixed; top:64px; left:0; right:0;
+      background:var(--bg-soft);
+      flex-direction:column;
+      padding:20px 32px;
+      border-bottom:1px solid var(--line);
+      transform:translateY(-130%);
+      transition:transform .3s ease;
+    }
+    nav.links.open{ transform:translateY(0); }
+    .nav-toggle{ display:block; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:100px;
+    padding-bottom:60px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.25fr 0.85fr;
+    gap:64px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5.2vw, 4.4rem);
+    line-height:1.04;
+    color:var(--text);
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--gold);
+  }
+  .hero-role{
+    font-size:1.05rem;
+    color:var(--muted);
+    margin-top:20px;
+    max-width:520px;
+  }
+  .hero-role b{ color:var(--teal); font-weight:600; }
+
+  .typewriter-box{
+    margin-top:34px;
+    padding:18px 22px;
+    border-left:2px solid var(--gold);
+    background:linear-gradient(90deg, rgba(217,164,65,0.06), transparent);
+    min-height:64px;
+  }
+  .typewriter-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+  #typewriter{
+    font-family:'Spectral', serif;
+    font-style:italic;
+    font-size:1.15rem;
+    color:var(--text);
+  }
+  .cursor{
+    display:inline-block;
+    width:2px; height:1.1em;
+    background:var(--teal);
+    margin-left:2px;
+    vertical-align:text-bottom;
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero-cta{
+    margin-top:36px;
+    display:flex; gap:16px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:13px 22px;
+    border-radius:8px;
+    border:1px solid var(--line-strong);
+    transition:all .2s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn.primary{ background:var(--gold); color:#0b1120; border-color:var(--gold); font-weight:600;}
+  .btn.primary:hover{ background:#e8b658; }
+  .btn.ghost:hover{ border-color:var(--gold); color:var(--gold); }
+
+  /* portrait with orbit ring */
+  .portrait-wrap{
+    position:relative;
+    width:100%;
+    max-width:360px;
+    margin:0 auto;
+    aspect-ratio:1/1;
+  }
+  .orbit-ring{
+    position:absolute; inset:-22px;
+    border:1px dashed var(--line-strong);
+    border-radius:50%;
+    animation:spin 40s linear infinite;
+  }
+  .orbit-ring::before{
+    content:"";
+    position:absolute;
+    width:9px; height:9px;
+    border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 14px 3px var(--teal);
+    top:-4px; left:50%;
+    transform:translateX(-50%);
+  }
+  .orbit-ring2{
+    position:absolute; inset:-42px;
+    border:1px dotted var(--line);
+    border-radius:50%;
+    animation:spin 70s linear infinite reverse;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .portrait{
+    position:relative;
+    width:100%; height:100%;
+    border-radius:50%;
+    overflow:hidden;
+    border:1px solid var(--line-strong);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+  .portrait img{
+    width:100%; height:100%; object-fit:cover;
+    filter:saturate(1.02) contrast(1.03);
+  }
+  .portrait-tag{
+    position:absolute;
+    bottom:10px; left:50%; transform:translateX(-50%);
+    background:rgba(11,17,32,0.85);
+    border:1px solid var(--line-strong);
+    padding:6px 14px;
+    border-radius:20px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.64rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold);
+    white-space:nowrap;
+  }
+
+  @media (max-width: 860px){
+    .hero-grid{ grid-template-columns:1fr; text-align:left; }
+    .portrait-wrap{ max-width:240px; margin:40px auto 0; order:-1; }
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:110px 0; position:relative; }
+  section + section{ border-top:1px solid var(--line); }
+  .section-head{ margin-bottom:52px; max-width:640px; }
+  .section-head h2{ font-size:clamp(1.8rem, 3vw, 2.4rem); }
+  .section-head p{ color:var(--muted); margin-top:14px; font-size:1rem; }
+
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+  }
+  .about-grid p{ color:var(--muted); margin-bottom:16px; }
+  .about-grid p b{ color:var(--text); font-weight:600; }
+  .stat-list{ display:flex; flex-direction:column; gap:22px; }
+  .stat{ display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:16px; }
+  .stat .k{ font-family:'JetBrains Mono', monospace; font-size:0.75rem; letter-spacing:0.05em; color:var(--muted); text-transform:uppercase; }
+  .stat .v{ font-family:'Spectral', serif; font-size:1.1rem; color:var(--gold); text-align:right; }
+
+  @media (max-width:760px){ .about-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- ORBIT TIMELINE (experience + education) ---------- */
+  .orbit-line{ position:relative; padding-left:40px; }
+  .orbit-line::before{
+    content:"";
+    position:absolute; left:9px; top:6px; bottom:6px;
+    width:1px;
+    background:repeating-linear-gradient(to bottom, var(--line-strong) 0 6px, transparent 6px 12px);
+  }
+  .orbit-item{ position:relative; padding-bottom:52px; }
+  .orbit-item:last-child{ padding-bottom:0; }
+  .orbit-node{
+    position:absolute; left:-40px; top:2px;
+    width:19px; height:19px;
+    border-radius:50%;
+    background:var(--bg);
+    border:1px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .orbit-node::after{
+    content:""; width:7px; height:7px; border-radius:50%; background:var(--gold);
+  }
+  .orbit-item.current .orbit-node{ border-color:var(--teal); box-shadow:0 0 0 5px var(--teal-soft); }
+  .orbit-item.current .orbit-node::after{ background:var(--teal); }
+
+  .oi-top{ display:flex; flex-wrap:wrap; align-items:baseline; gap:12px; margin-bottom:6px; }
+  .oi-top h3{ font-size:1.25rem; }
+  .oi-date{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.08em;
+    color:var(--muted);
+    text-transform:uppercase;
+    padding:3px 10px;
+    border:1px solid var(--line-strong);
+    border-radius:20px;
+  }
+  .oi-current-badge{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.62rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--teal);
+    background:var(--teal-soft);
+    padding:3px 10px;
+    border-radius:20px;
+  }
+  .oi-org{ color:var(--gold); font-size:0.95rem; margin-bottom:12px; font-family:'JetBrains Mono', monospace; letter-spacing:0.02em;}
+  .oi-body ul{ list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .oi-body li{ color:var(--muted); font-size:0.95rem; position:relative; padding-left:18px; }
+  .oi-body li::before{ content:"—"; position:absolute; left:0; color:var(--muted-2); }
+  .oi-tags{ margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    padding:5px 10px;
+    border-radius:6px;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    color:var(--muted);
+  }
+
+  /* ---------- CERTIFICATIONS ---------- */
+  .cert-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:24px; }
+  .cert-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px;
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .cert-card:hover{ transform:translateY(-4px); border-color:var(--line-strong); }
+  .cert-top{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px; }
+  .cert-issuer{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .cert-date{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    color:var(--gold);
+  }
+  .cert-card h3{ font-size:1.2rem; margin-bottom:12px; }
+  .cert-card p{ color:var(--muted); font-size:0.9rem; margin-bottom:16px; }
+  .cert-courses{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px; }
+  .cert-link{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--teal);
+    border-bottom:1px solid transparent;
+  }
+  .cert-link:hover{ border-color:var(--teal); }
+
+  @media (max-width:760px){ .cert-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- PROJECTS ---------- */
+  .project-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:36px;
+  }
+  .project-card h3{ font-size:1.4rem; margin-bottom:8px; }
+  .project-sub{ color:var(--teal); font-family:'JetBrains Mono', monospace; font-size:0.78rem; margin-bottom:20px; }
+  .project-card ul{ list-style:none; display:flex; flex-direction:column; gap:10px; margin-bottom:20px; }
+  .project-card li{ color:var(--muted); position:relative; padding-left:20px; }
+  .project-card li::before{ content:"▹"; position:absolute; left:0; color:var(--gold); }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; }
+  .skill-col h4{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:16px;
+  }
+  .skill-col ul{ list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .skill-col li{ color:var(--muted); font-size:0.95rem; padding-bottom:10px; border-bottom:1px solid var(--line); }
+  @media (max-width:760px){ .skills-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- LEADERSHIP ---------- */
+  .lead-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .lead-card{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px;
+    background:var(--panel);
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .lead-card.win{ border-color:rgba(217,164,65,0.4); background:linear-gradient(145deg, var(--gold-soft), var(--panel)); }
+  .lead-role{ color:var(--gold); font-family:'JetBrains Mono', monospace; font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; }
+  .lead-card h4{ font-size:1.05rem; }
+  .lead-meta{ color:var(--muted-2); font-family:'JetBrains Mono', monospace; font-size:0.72rem; }
+  @media (max-width:760px){ .lead-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- BEYOND / HOBBIES ---------- */
+  .beyond-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .beyond-card{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px;
+    background:var(--panel);
+  }
+  .beyond-card .icon{ font-size:1.4rem; margin-bottom:14px; display:block; }
+  .beyond-card h4{ font-size:1.05rem; margin-bottom:8px; }
+  .beyond-card p{ color:var(--muted); font-size:0.92rem; }
+  .couplet{
+    grid-column:1 / -1;
+    border:1px dashed var(--line-strong);
+    border-radius:var(--radius);
+    padding:30px;
+    text-align:center;
+    background:linear-gradient(180deg, rgba(217,164,65,0.05), transparent);
+  }
+  .couplet span.mark{ color:var(--gold); font-size:1.6rem; }
+  .couplet p{ font-family:'Spectral', serif; font-style:italic; font-size:1.15rem; color:var(--text); margin:10px 0; }
+  .couplet .hint{ font-family:'JetBrains Mono', monospace; font-size:0.65rem; color:var(--muted-2); letter-spacing:0.05em; }
+  @media (max-width:760px){ .beyond-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact-box{
+    text-align:center;
+    padding:70px 32px;
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    background:radial-gradient(600px 300px at 50% 0%, rgba(217,164,65,0.08), transparent);
+  }
+  .contact-box h2{ font-size:clamp(1.8rem,4vw,2.6rem); margin-bottom:16px; }
+  .contact-box p{ color:var(--muted); max-width:460px; margin:0 auto 30px; }
+  .contact-links{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+
+  footer{
+    padding:32px;
+    text-align:center;
+    color:var(--muted-2);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.04em;
+  }
+  footer span{ color:var(--gold); }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">SHARAD<span>.MISHRA</span></div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+    <nav class="links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#beyond">Beyond</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">B.Tech CS · KIIT · Class of 2027</div>
+      <h1>Sharad Mishra —<br><em>building</em> in code,<br>writing in couplets.</h1>
+      <p class="hero-role">
+        Computer Science undergraduate at <b>KIIT University, Odisha</b>, currently in my
+        7th semester. Interning at <b>ISRO's Space Applications Centre</b>, where I train
+        deep learning models to read the earth from orbit — one pixel of a semantic
+        segmentation mask at a time.
+      </p>
+
+      <div class="typewriter-box">
+        <div class="typewriter-label">a line, in between the code —</div>
+        <div id="typewriter"><span id="tw-text"></span><span class="cursor"></span></div>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn primary" href="#experience">See the work ↓</a>
+        <a class="btn ghost" href="mailto:23052752@kiit.ac.in">Say hello →</a>
+      </div>
+    </div>
+
+    <div class="portrait-wrap">
+      <div class="orbit-ring2"></div>
+      <div class="orbit-ring"></div>
+      <div class="portrait">
+        <img src="assets/sharad.jpg" alt="Portrait of Sharad Mishra" />
+        <div class="portrait-tag">Ahmedabad, IN</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">About</div>
+      <h2>Two disciplines, one attention span.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>
+          I'm a <b>Computer Science undergraduate</b> at Kalinga Institute of Industrial
+          Technology (KIIT), Odisha — currently completing my <b>7th semester</b>, on track
+          to graduate in <b>2027</b>. My work sits at the intersection of
+          <b>machine learning, cybersecurity, and applied engineering</b>, and I like
+          projects that make an abstract system legible: a document a model can search,
+          an image a network can segment, a network a SOC can watch.
+        </p>
+        <p>
+          Outside the terminal, I read language and literature closely, write
+          <b>Hindi sher-o-shayari</b>, and follow case studies on socio-political issues —
+          habits that, honestly, make me a better communicator than any course on the
+          subject could. I've carried that into event operations, debate, and organizing
+          committees across my time at KIIT.
+        </p>
+      </div>
+      <div class="stat-list reveal">
+        <div class="stat"><span class="k">University</span><span class="v">KIIT, Odisha</span></div>
+        <div class="stat"><span class="k">Program</span><span class="v">B.Tech, Computer Science</span></div>
+        <div class="stat"><span class="k">Semester</span><span class="v">7th — Graduating 2027</span></div>
+        <div class="stat"><span class="k">CGPA</span><span class="v">8.23 / 10 (till Sem 5)</span></div>
+        <div class="stat"><span class="k">Currently</span><span class="v">Intern, ISRO–SAC</span></div>
+        <div class="stat"><span class="k">Based in</span><span class="v">Ahmedabad, India</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE + EDUCATION (orbit timeline) -->
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Trajectory</div>
+      <h2>Experience &amp; Education</h2>
+      <p>Charted like an orbit — each node is a point where the path changed.</p>
+    </div>
+
+    <div class="orbit-line reveal">
+      <div class="orbit-item current">
+        <div class="orbit-node"></div>
+        <div class="oi-top">
+          <h3>Intern</h3>
+          <span class="oi-current-badge">Present</span>
+          <span class="oi-date">May 2026 — Present</span>
+        </div>
+        <div class="oi-org">Space Applications Centre (SAC), Indian Space Research Organisation (ISRO) — Ahmedabad</div>
+        <div class="oi-body">
+          <ul>
+            <li>Working on a semantic segmentation model built on a deep learning architecture, applied to satellite/earth-observation imagery.</li>
+            <li>Contributing to the model pipeline end-to-end — from data preparation through training and evaluation of segmentation outputs.</li>
+            <li>Collaborating within a research-driven, applied-science environment at one of ISRO's core centres.</li>
+          </ul>
+          <div class="oi-tags">
+            <span class="tag">Deep Learning</span>
+            <span class="tag">Semantic Segmentation</span>
+            <span class="tag">Computer Vision</span>
+            <span class="tag">Python</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="orbit-item">
+        <div class="orbit-node"></div>
+        <div class="oi-top">
+          <h3>Bachelor of Technology, Computer Science</h3>
+          <span class="oi-date">2023 — 2027</span>
+        </div>
+        <div class="oi-org">Kalinga Institute of Industrial Technology (KIIT), Odisha</div>
+        <div class="oi-body">
+          <ul>
+            <li>CGPA of 8.23/10 through the 5th semester, currently in the 7th semester.</li>
+            <li>Core coursework: Data Structures, DBMS (SQL), Computer Networks, Operating Systems, OOP, Computer Architecture, Machine Learning, Cloud Computing, Artificial Intelligence.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Verified Learning</div>
+      <h2>Certifications</h2>
+      <p>Formal, third-party-verified credentials — not just coursework, but assessed competency.</p>
+    </div>
+
+    <div class="cert-grid reveal">
+      <div class="cert-card">
+        <div class="cert-top">
+          <span class="cert-issuer">Google · via Coursera</span>
+          <span class="cert-date">Jul 2026</span>
+        </div>
+        <h3>Google Cybersecurity Professional Certificate</h3>
+        <p>Nine-course, hands-on program covering security fundamentals, Linux &amp; SQL, network security, threat detection, SIEM tools, and Python automation for security tasks.</p>
+        <div class="cert-courses">
+          <span class="tag">Foundations of Cybersecurity</span>
+          <span class="tag">Networks &amp; Network Security</span>
+          <span class="tag">Linux &amp; SQL</span>
+          <span class="tag">SIEM &amp; IDS</span>
+          <span class="tag">Python Automation</span>
+        </div>
+        <a class="cert-link" href="https://coursera.org/verify/professional-cert/G84I7VT227EB" target="_blank" rel="noopener">Verify credential ↗</a>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-top">
+          <span class="cert-issuer">IBM · via Coursera</span>
+          <span class="cert-date">Jul 2026</span>
+        </div>
+        <h3>IBM Machine Learning Professional Certificate</h3>
+        <p>Six-course program covering exploratory data analysis, supervised &amp; unsupervised learning, deep learning, reinforcement learning, and a capstone project.</p>
+        <div class="cert-courses">
+          <span class="tag">Regression &amp; Classification</span>
+          <span class="tag">Unsupervised Learning</span>
+          <span class="tag">Deep Learning</span>
+          <span class="tag">Reinforcement Learning</span>
+          <span class="tag">Capstone Project</span>
+        </div>
+        <a class="cert-link" href="https://coursera.org/verify/professional-cert/5XS9YK8B4XK6" target="_blank" rel="noopener">Verify credential ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Selected Work</div>
+      <h2>Projects</h2>
+    </div>
+
+    <div class="project-card reveal">
+      <h3>Retrieval-Augmented Generation (RAG) Question-Answering System</h3>
+      <div class="project-sub">Python · LangChain · FAISS · LLM APIs</div>
+      <ul>
+        <li>Built a RAG-based AI system that answers questions grounded in custom, user-supplied documents.</li>
+        <li>Implemented document retrieval using vector embeddings and semantic search.</li>
+        <li>Integrated a large language model to generate context-aware, source-grounded responses.</li>
+        <li>Built the retrieval pipeline with LangChain, using FAISS for vector storage.</li>
+        <li>Enabled end users to upload documents and query their contents directly.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Toolbox</div>
+      <h2>Skills</h2>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-col">
+        <h4>Languages &amp; Tools</h4>
+        <ul>
+          <li>Python</li>
+          <li>C (basic)</li>
+          <li>SQL</li>
+          <li>Linux</li>
+          <li>MS Excel / PowerPoint / Word</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h4>Core CS Concepts</h4>
+        <ul>
+          <li>Data Structures</li>
+          <li>Databases</li>
+          <li>Networking Basics</li>
+          <li>Operating Systems</li>
+          <li>Computer Architecture</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h4>ML &amp; Security</h4>
+        <ul>
+          <li>Machine Learning &amp; Deep Learning</li>
+          <li>Semantic Segmentation</li>
+          <li>SIEM &amp; Intrusion Detection</li>
+          <li>Threat &amp; Vulnerability Analysis</li>
+          <li>LangChain / FAISS / LLM APIs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Off the Desk</div>
+      <h2>Leadership &amp; Participation</h2>
+      <p>Where I've organized, argued, and shown up — beyond the lab.</p>
+    </div>
+    <div class="lead-grid reveal">
+      <div class="lead-card win">
+        <span class="lead-role">Winner — Hindi Debate</span>
+        <h4>Dangal, Zaahirana'26</h4>
+        <span class="lead-meta">KIIT · March 2026</span>
+      </div>
+      <div class="lead-card">
+        <span class="lead-role">Organizing Committee — Operations Lead</span>
+        <h4>Kinecta'24 (Freshers' Event)</h4>
+        <span class="lead-meta">KIIT · 2024</span>
+      </div>
+      <div class="lead-card">
+        <span class="lead-role">Organizing Committee — Member</span>
+        <h4>KIIT Model United Nations (MUN)</h4>
+        <span class="lead-meta">Bhubaneswar, Odisha · Dec 2025</span>
+      </div>
+      <div class="lead-card">
+        <span class="lead-role">Volunteer</span>
+        <h4>National Service Scheme — Project Neev</h4>
+        <span class="lead-meta">KIIT · Aug 2024 — Present</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEYOND / HOBBIES -->
+<section id="beyond">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Beyond the Frame</div>
+      <h2>What keeps me curious</h2>
+    </div>
+    <div class="beyond-grid reveal">
+      <div class="beyond-card">
+        <span class="icon">📚</span>
+        <h4>Reading Language &amp; Literature</h4>
+        <p>Close reading across language and literature — the same instinct for structure and nuance that carries over into how I approach a codebase.</p>
+      </div>
+      <div class="beyond-card">
+        <span class="icon">✒️</span>
+        <h4>Writing Hindi Sher-o-Shayari</h4>
+        <p>Composing Hindi couplets and shayari in quieter hours — a discipline of compression, saying more with less.</p>
+      </div>
+      <div class="beyond-card">
+        <span class="icon">🗞️</span>
+        <h4>Socio-Political Case Studies</h4>
+        <p>Following case studies on socio-political issues to stay grounded in how systems — technical or civic — actually behave under pressure.</p>
+      </div>
+      <div class="beyond-card">
+        <span class="icon">🗣️</span>
+        <h4>Communication &amp; Debate</h4>
+        <p>A comfort with public speaking and argument, sharpened through Hindi debate and organizing large student events.</p>
+      </div>
+
+      <div class="couplet">
+        <span class="mark">"</span>
+        <p>— swap in one of your own couplets here, Sharad —</p>
+        <div class="hint">edit the &lt;p&gt; inside .couplet in index.html</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <div class="eyebrow" style="justify-content:center;">Get in Touch</div>
+      <h2>Let's build (or write) something.</h2>
+      <p>Open to opportunities in machine learning, computer vision, and cybersecurity — or just a good conversation about either.</p>
+      <div class="contact-links">
+        <a class="btn primary" href="mailto:23052752@kiit.ac.in">23052752@kiit.ac.in</a>
+        <a class="btn ghost" href="tel:+917701867911">+91 7701 867 911</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Designed &amp; built by <span>Sharad Mishra</span> · Ahmedabad, India · © 2026
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Typewriter — rotating lines about his own dual identity
+  const lines = [
+    "engineer of segmentation masks, keeper of half-written shers.",
+    "seven semesters in, still debugging both code and couplets.",
+    "trained on data by day, on debate and dialect by evening.",
+    "from KIIT's classrooms to ISRO's imagery — one pixel, one line at a time."
+  ];
+  const twEl = document.getElementById('tw-text');
+  let li = 0, ci = 0, deleting = false;
+
+  function tick(){
+    const current = lines[li];
+    if(!deleting){
+      ci++;
+      twEl.textContent = current.slice(0, ci);
+      if(ci === current.length){
+        deleting = true;
+        setTimeout(tick, 1800);
+        return;
+      }
+    } else {
+      ci--;
+      twEl.textContent = current.slice(0, ci);
+      if(ci === 0){
+        deleting = false;
+        li = (li + 1) % lines.length;
+      }
+    }
+    setTimeout(tick, deleting ? 28 : 42);
+  }
+  tick();
+</script>
+
+</body>
+</html>
